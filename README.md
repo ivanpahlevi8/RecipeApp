@@ -1,57 +1,65 @@
-# 🍳 Recipe Discovery App
-**A high-performance mobile application for culinary management and discovery.**
+# 🍲 Global Recipe Explorer
+**A data-driven mobile application for discovering and categorizing international culinary recipes.**
 
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-blue)](#)
-[![Framework](https://img.shields.io/badge/framework-Flutter%20%2F%20React%20Native-brightgreen)](#)
-[![License](https://img.shields.io/badge/license-MIT-green)](#)
+[![Platform](https://img.shields.io/badge/platform-Android-blue)](#)
+[![Tech Stack](https://img.shields.io/badge/stack-Flutter%20%2F%20Dart-brightgreen)](#)
 
 ---
 
 ## 📱 Project Overview
-Born out of a personal passion for making staples like bread and pancakes entirely from scratch using minimal ingredients, this application provides a seamless experience for users to discover, filter, and save recipes. Built with a focus on **offline-first capabilities** and **clean architecture**, it ensures a smooth user experience even on low-bandwidth connections.
+This application serves as a comprehensive recipe dictionary. It was built to demonstrate proficiency in handling complex data structures, API integrations, and multi-layered navigation. The core focus of the application is providing users with highly flexible search capabilities, allowing them to query a massive database of recipes through multiple relational lenses (by origin, category, specific ingredients, or even alphabetical sorting).
 
-### Why this project?
-As a developer transitioning into remote mobile development, I approach application building with a strict "systems" mindset. This project allowed me to solve complex state management challenges and implement a robust data layer capable of handling relational data efficiently, mimicking the precision required in engineering.
-
----
-
-## ✨ Key Features
-* **Smart Ingredient Filtering:** Search for recipes based strictly on what is currently in your pantry—perfect for minimalist baking from scratch.
-* **Offline Mode:** View saved recipes without an internet connection using local caching.
-* **Dynamic Servings:** Automatically calculates and scales ingredient quantities when a user changes the serving size.
-* **Dark Mode Support:** Full UI adaptation for system-level theme preferences.
-* **Step-by-Step Instructions:** Interactive cooking guide to keep users engaged and on track.
+As a developer, I designed the UI and the underlying logic to be highly modular, ensuring that the presentation of list data remains consistent, performant, and scalable regardless of which search parameter the user applies.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
-* **Frontend:** [Flutter / React Native]
-* **State Management:** [e.g., BLoC / Provider / Redux] – Chosen for predictable state transitions and testability.
-* **Local Database:** [e.g., Hive / SQLite] – Implemented for persistent storage and offline access.
-* **Networking:** [e.g., Dio / Axios] – Configured with interceptors for global error handling and logging.
-* **Design Pattern:** **MVVM (Model-View-ViewModel)** to decouple business logic from the UI.
+## ✨ Core Features
+
+### 1. Multi-Parameter Search Engine
+The application moves beyond basic text search by offering five distinct querying methods to filter the database:
+* **Search By Name:** Direct querying for specific dishes (e.g., "Beef Rendang").
+* **Search By Ingredient:** Filters recipes that utilize a specific core component.
+* **Search By Category:** Filters dishes based on their type (e.g., Desserts, Seafood, Sides).
+* **Search By Country:** Queries recipes based on their geographic origin.
+* **Search By First Letter:** An alphabetical index search for browsing.
+
+### 2. Deep-Dive Encyclopedic Views
+* **Category Hub:** Provides detailed historical and culinary background information for each category before diving into the recipes.
+* **Ingredient Hub:** Provides rich, encyclopedic text about base ingredients and links directly to all associated recipes.
+
+### 3. Dynamic Recipe Details
+Clicking on any recipe card across the app routes to a unified Detail View that systematically breaks down the food origin, a precise list of ingredients with exact measurements, and step-by-step instructions.
+
+### 4. Daily Discovery
+The Home Screen acts as a discovery engine, automatically fetching and displaying a randomized recipe recommendation every time the user opens the app.
 
 ---
 
-## 🏗️ Technical Challenges & Engineering Solutions
+## 🛠️ Technical Implementation & Architecture
 
-### 1. Optimizing Image Rendering
-**Challenge:** Loading high-resolution culinary images caused "jank" (stuttering) during fast scrolling in long lists.
-**Solution:** I implemented a **Lazy Loading** strategy combined with **Memory Caching**. By using low-quality image placeholders (LQIP), I improved the perceived performance, allowing the UI to remain highly responsive while high-res assets loaded asynchronously.
+### **Clean Architecture**
+The codebase is structured using Clean Architecture principles, ensuring a strict separation of concerns between the Presentation, Domain, and Data layers. This modular approach keeps the business logic independent of the UI, making the application highly testable, scalable, and easier to maintain.
 
-### 2. Relational Data Management
-**Challenge:** Handling the relationship between Users, Recipes, and "Favorite" status across multiple screens without data desync.
-**Solution:** I designed a relational data layer. Instead of storing favorites as a simple, flat list, I used a Junction Table logic within the local state to ensure a single source of truth. Favoriting a recipe in one tab instantly updates the UI across the entire application without requiring redundant API calls.
+### **Robust State Management**
+To guarantee a seamless and responsive user experience, the app implements modern state management [Note: You can insert Riverpod, BLoC, or Provider here]. This architecture ensures the UI reacts instantly to data changes, eliminates unnecessary widget rebuilds, and elegantly handles loading, success, and error states during network requests.
+
+### **Declarative Navigation with Go Router**
+Navigating a complex, multi-layered database requires predictable user flows. By implementing **Go Router**, the application utilizes declarative routing. This allows for clean, context-free navigation, deep linking capabilities, and smooth transitions—especially crucial when users pivot deeply from an 'Ingredient' summary directly into a nested 'Recipe Detail' screen.
+
+### **Reusable UI Components**
+To maintain a DRY (Don't Repeat Yourself) codebase, the recipe list items are built as custom, reusable widgets. They accept dynamic data models, meaning the exact same UI component is rendered whether the data is fetched from an "Ingredient Search" or a "Country Search."
 
 ---
 
-## 📸 Screenshots
-| Home Screen | Recipe Detail | Search & Filters |
+## 📸 Application Flow
+
+| Daily Discovery | Flexible Search | Encyclopedic Categories |
 | :---: | :---: | :---: |
-| ![Home](link-to-your-image-1) | ![Detail](link-to-your-image-2) | ![Search](link-to-your-image-3) |
+| *(Add Home screen image)* | *(Add Search Menu image)* | *(Add Category info image)* |
 
 ---
 
-## 🚀 How to Run locally
-1. **Clone the repository:** ```bash
-   git clone [https://github.com/yourusername/recipe-app.git](https://github.com/yourusername/recipe-app.git)
+## 🚀 How to Run Locally
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/ivanpahlevi8/RecipeApp.git](https://github.com/ivanpahlevi8/RecipeApp.git)
